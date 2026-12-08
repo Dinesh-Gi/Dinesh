@@ -8,14 +8,14 @@ metadata:
 data:
   default.conf: |
     server {
-        listen 80;
+        listen 8080;
         server_name 4.247.238.146;
 
         return 301 https://$host$request_uri;
     }
 
     server {
-        listen 443 ssl;
+        listen 8443 ssl;
         server_name 4.247.238.146;
 
         ssl_certificate /etc/nginx/certs/tls.crt;
