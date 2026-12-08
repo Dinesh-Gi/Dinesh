@@ -26,6 +26,14 @@ spec:
         app: nginx
 
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: nginx
+
       terminationGracePeriodSeconds: 30
       automountServiceAccountToken: false
 
